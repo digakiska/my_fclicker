@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Монетный Кликер</title>
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Верхняя панель: баланс -->
+    <header class="topbar">
+      <div class="balance">
+        <span class="coin-icon">🪙</span>
+        <span id="balance">0</span>
+      </div>
+      <div class="per-tap">+<span id="perTap">1</span> за тап</div>
+    </header>
+
+    <!-- Уровень и прогресс -->
+    <section class="level-box">
+      <div class="level-row">
+        <span id="levelName">Новичок</span>
+        <span id="levelNum">Ур. 1</span>
+      </div>
+      <div class="progress">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Главная кнопка-монета -->
+    <main class="tap-area">
+      <div id="coin" class="big-coin">
+        <div class="coin-inner">🪙</div>
+      </div>
+      <div class="energy-row">
+        <span>⚡ <span id="energy">1000</span> / <span id="energyMax">1000</span></span>
+      </div>
+    </main>
+
+    <!-- Магазин прокачки -->
+    <section class="shop">
+      <h2>🛒 Прокачка</h2>
+
+      <div class="shop-item" id="buyTap">
+        <div class="shop-info">
+          <div class="shop-title">💪 Сила тапа</div>
+          <div class="shop-sub">+1 монета за тап · ур. <span id="tapLevel">1</span></div>
+        </div>
+        <button class="buy-btn" data-cost-id="tapCost">
+          🪙 <span id="tapCost">50</span>
+        </button>
+      </div>
+
+      <div class="shop-item" id="buyEnergy">
+        <div class="shop-info">
+          <div class="shop-title">🔋 Запас энергии</div>
+          <div class="shop-sub">+500 к максимуму · ур. <span id="energyLevel">1</span></div>
+        </div>
+        <button class="buy-btn" data-cost-id="energyCost">
+          🪙 <span id="energyCost">100</span>
+        </button>
+      </div>
+
+      <div class="shop-item" id="buyAuto">
+        <div class="shop-info">
+          <div class="shop-title">🤖 Автокликер</div>
+          <div class="shop-sub">+1 монета/сек · ур. <span id="autoLevel">0</span></div>
+        </div>
+        <button class="buy-btn" data-cost-id="autoCost">
+          🪙 <span id="autoCost">200</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="resetBtn" class="reset-btn">↺ Сбросить прогресс</button>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

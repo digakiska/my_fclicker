@@ -1,0 +1,186 @@
+:root {
+  --bg: #0f1216;
+  --card: #1b2029;
+  --card-hi: #232a35;
+  --accent: #f7b733;
+  --accent-2: #fc913a;
+  --text: #ffffff;
+  --text-dim: #8b95a5;
+  --green: #4caf50;
+  --radius: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 28px;
+  gap: 14px;
+}
+
+/* ---------- Верхняя панель ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.balance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+  font-weight: 800;
+}
+.coin-icon { font-size: 28px; }
+.per-tap {
+  background: var(--card);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Уровень ---------- */
+.level-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.level-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--text-dim);
+}
+.level-row span:first-child { color: var(--text); font-weight: 600; }
+.progress {
+  height: 10px;
+  background: #0d1014;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* ---------- Кнопка-монета ---------- */
+.tap-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 0;
+}
+.big-coin {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe08a, var(--accent) 55%, var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 40px rgba(247,183,51,0.35), inset 0 -8px 20px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.big-coin:active { transform: scale(0.94); }
+.big-coin.pop { animation: pop 0.25s ease; }
+@keyframes pop {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.coin-inner { font-size: 120px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25)); }
+
+.energy-row {
+  font-size: 15px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+/* Всплывающие +N */
+.float-num {
+  position: fixed;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+  pointer-events: none;
+  z-index: 100;
+  animation: floatUp 0.8s ease-out forwards;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.3); }
+}
+
+/* ---------- Магазин ---------- */
+.shop { display: flex; flex-direction: column; gap: 10px; }
+.shop h2 { font-size: 17px; margin-bottom: 2px; }
+.shop-item {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shop-title { font-size: 15px; font-weight: 600; }
+.shop-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+.buy-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none;
+  color: #1a1203;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.08s, opacity 0.2s;
+}
+.buy-btn:active { transform: scale(0.95); }
+.buy-btn:disabled {
+  background: var(--card-hi);
+  color: var(--text-dim);
+  cursor: not-allowed;
+}
+
+/* ---------- Футер ---------- */
+.footer { text-align: center; }
+.reset-btn {
+  background: transparent;
+  border: 1px solid #333c49;
+  color: var(--text-dim);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.reset-btn:active { background: var(--card); }
